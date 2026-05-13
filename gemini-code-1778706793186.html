@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Segundo Tiempo - El Nemesio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --font-lettering: 'UnifrakturMaguntia', cursive;
+            --font-main: 'Inter', sans-serif;
+            --color-text: #1a1a1a;
+            --color-accent: #d32f2f; /* Rojo para énfasis */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #fff;
+            color: var(--color-text);
+            font-family: var(--font-main);
+            overflow: hidden; /* Controlamos el scroll vía contenedor */
+        }
+
+        /* --- Barra de Navegación --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            z-index: 100;
+            background: white;
+        }
+
+        .hamburger {
+            font-size: 28px;
+            cursor: pointer;
+            width: 60px;
+        }
+
+        .logo img {
+            height: 45px;
+            /* Si no tienes imagen, usa texto temporal: */
+            font-family: var(--font-lettering);
+            font-size: 1.5rem;
+        }
+
+        /* --- Botón de Música (Cumbia de los Trapos) --- */
+        .music-btn {
+            position: fixed;
+            top: 80px;
+            left: 40px;
+            z-index: 100;
+            background: #000;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: transform 0.3s;
+        }
+        .music-btn:hover { transform: scale(1.1); }
+
+        /* --- Contenedor de Desplazamiento Horizontal --- */
+        .scroll-wrapper {
+            display: flex;
+            width: 1400vw; /* 14 frames */
+            height: 100vh;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+        }
+
+        section.frame {
+            width: 100vw;
+            height: 100vh;
+            flex-shrink: 0;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10%;
+            position: relative;
+        }
+
+        /* Tipografía aplicada */
+        h1, h2, .lettering {
+            font-family: var(--font-lettering);
+            font-weight: normal;
+            font-size: 4.5rem;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        p, .inter-text {
+            font-family: var(--font-main);
+            font-size: 1.2rem;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .accent { color: var(--color-accent); }
+
+        /* --- Plano Seriado (Ilustración Inferior) --- */
+        .plano-seriado {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            display: flex;
+            align-items: flex-end;
+            gap: 5px;
+            padding: 0 10px;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Generamos barras que simulan el plano seriado */
+        .slice {
+            flex: 1;
+            background: #000;
+            opacity: 0.1;
+            transition: height 0.5s;
+        }
+
+        /* --- Personalización de frames específicos --- */
+        #frame10 h1 { color: var(--color-accent); font-size: 6rem; }
+        
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="hamburger">☰</div>
+        <div class="logo">EL NEMESIO</div> <div style="width: 60px;"></div>
+    </nav>
+
+    <button class="music-btn" onclick="togglePlay()" title="Reproducir Cumbia de los Trapos">
+        <span id="state-icon">♫</span>
+    </button>
+
+    <audio id="cumbia" loop>
+        <source src="URL_DE_TU_ARCHIVO_CUMBIA_DE_LOS_TRAPOS.mp3" type="audio/mpeg">
+    </audio>
+
+    <main class="scroll-wrapper" id="main-scroll">
+        
+        <section class="frame">
+            <h1>DE CON CEN <br> EL NEMESIO</h1>
+            <p>El viernes el aire cambia. El sábado el pecho se aprieta.</p>
+        </section>
+
+        <section class="frame">
+            <p>Soy el nudo que mi dueño se hace en los dedos mientras repasa la formación en su cabeza. La ansiedad que se alimenta de fe.</p>
+        </section>
+
+        <section class="frame">
+            <p>Salimos. El roce con el viento en la ventana del bus me despierta. Siento el olor a pólvora de lejos, el olor a calle, el olor a la familia que no lleva mi sangre pero sí mi color.</p>
+        </section>
+
+        <section class="frame">
+            <p>Aquí el corazón ya no es de uno, es de la masa. Siento el frío del metal de las vallas y el calor de los pulmones que ya empezaron a cantar sin haber entrado.</p>
+        </section>
+
+        <section class="frame">
+            <h2 class="accent">COMO SE DICE <br> ¿CUANDO SE ESTA DISPUESTO A TODO?</h2>
+        </section>
+
+        <section class="frame">
+            <h2>¿CUANDO LAS REGLAS NO IMPORTAN? <br> COMO SE DICE</h2>
+        </section>
+
+        <section class="frame">
+            <p>CUANDO LO QUE IMPORTA ES LA AMISTAD</p>
+            <h2 class="accent">LA TIERRA, LA DEFENSA DEL NOSOTROS</h2>
+        </section>
+
+        <section class="frame">
+            <h2>¿CUANDO UNO SABE QUE SOLO HAY UNA OPCIÓN? <br> COMO SE DICE</h2>
+        </section>
+
+        <section class="frame">
+            <h2>¿GANAR? <br> <span class="accent">NO!</span> <br> SE DICE...</h2>
+        </section>
+
+        <section class="frame" id="frame10">
+            <h1>Pasion!!</h1>
+        </section>
+
+        <section class="frame">
+            <p>¡Arriba! Me lanzan al cielo. Por un segundo, dejo de ser cuello para ser ala. Veo el verde del campo, veo el balón que es un sol.</p>
+        </section>
+
+        <section class="frame">
+            <p>No hay pasado, no hay deudas... no hay hambre. Solo existe el...</p>
+        </section>
+
+        <section class="frame">
+            <h1 class="accent">Pitazo Inicial</h1>
+        </section>
+
+        <section class="frame">
+            <p>Más de Este Universo... <br> Un agradecimiento especial a nuestro héroe: Ruben Moyano</p>
+            <p style="font-size: 0.9rem; margin-top: 20px;">YouTube | Spotify | Podcast</p>
+        </section>
+
+    </main>
+
+    <div class="plano-seriado" id="seriado-container"></div>
+
+    <script>
+        // Crear las barras del plano seriado dinámicamente
+        const seriado = document.getElementById('seriado-container');
+        for (let i = 0; i < 100; i++) {
+            const slice = document.createElement('div');
+            slice.className = 'slice';
+            // Alturas aleatorias para simular profundidad/ritmo
+            slice.style.height = (Math.random() * 80 + 20) + 'px';
+            seriado.appendChild(slice);
+        }
+
+        // Control de Audio
+        const music = document.getElementById('cumbia');
+        const icon = document.getElementById('state-icon');
+        
+        function togglePlay() {
+            if (music.paused) {
+                music.play();
+                icon.innerText = "■";
+            } else {
+                music.pause();
+                icon.innerText = "♫";
+            }
+        }
+
+        // Permitir scroll horizontal con la rueda del mouse
+        const scrollContainer = document.getElementById('main-scroll');
+        scrollContainer.addEventListener('wheel', (evt) => {
+            evt.preventDefault();
+            scrollContainer.scrollLeft += evt.deltaY;
+        });
+    </script>
+</body>
+</html>
